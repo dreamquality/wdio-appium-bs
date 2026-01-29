@@ -170,7 +170,7 @@ The `postinstall` script handles driver installation. If it fails:
 
 **Possible causes**:
 1. Test results directory missing (`reporters/allure-results/`)
-2. Allure commandline not installed
+2. Allure CLI not installed (should be `allure@^3.0.0` in devDependencies)
 3. Tests didn't produce any results
 
 **Fix**: Check test execution logs in GitHub Actions for errors.
@@ -210,4 +210,4 @@ When updating Appium or WebdriverIO versions:
 - [BrowserStack App Automate](https://www.browserstack.com/docs/app-automate)
 - [Appium 3 Documentation](https://appium.io/docs/en/3.0/)
 - [WebdriverIO Documentation](https://webdriver.io/)
-- [Allure Report](https://docs.qameta.io/allure/)
+- [Allure Report 3](https://allurereport.org/docs/)
