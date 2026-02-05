@@ -108,6 +108,65 @@ All test cases should be organized within the `test` folder. You can separate te
 
 This project follows the Page Object Pattern as outlined in the [WebdriverIO documentation](https://webdriver.io/docs/pageobjects.html). The main idea is to encapsulate page-specific logic into classes and utilize them in spec files to execute tests. For example, a `LoginPage` class defines elements as attributes, allowing for easy reuse throughout the code.
 
+## Payment Testing (Google Pay & Apple Pay)
+
+This framework includes comprehensive support for testing payment flows in React Native applications:
+
+### Available Payment Tests
+
+- **Google Pay Tests** (`test/specs/google-pay.e2e.ts`) - Android payment flow testing
+- **Apple Pay Tests** (`test/specs/apple-pay.e2e.ts`) - iOS payment flow testing  
+- **Google SSO + Payment Tests** (`test/specs/payment-with-sso.e2e.ts`) - End-to-end authentication and payment flows
+
+### Payment Page Objects
+
+- `payment.page.ts` - Common payment methods and utilities
+- `google-pay.page.ts` - Google Pay specific elements and flows
+- `apple-pay.page.ts` - Apple Pay specific elements and flows (iOS only)
+- `google-sso.page.ts` - Google Single Sign-On authentication
+
+### Setup Instructions
+
+For detailed instructions on setting up Google Pay, Apple Pay, and Google SSO in your React Native application, see:
+
+📄 **[React Native Payment Setup Guide](REACT_NATIVE_PAYMENT_SETUP.md)**
+
+This guide includes:
+- Complete configuration steps for Android and iOS
+- Code examples for integrating payment methods
+- Google SSO setup and configuration
+- Testing best practices and troubleshooting
+- Security considerations
+
+### Running Payment Tests
+
+```bash
+# Run Google Pay tests on Android (BrowserStack)
+npm run test:android:bs -- --spec=test/specs/google-pay.e2e.ts
+
+# Run Apple Pay tests on iOS (BrowserStack)
+npm run test:ios:bs -- --spec=test/specs/apple-pay.e2e.ts
+
+# Run SSO + Payment flow tests
+npm run test:android:bs -- --spec=test/specs/payment-with-sso.e2e.ts
+npm run test:ios:bs -- --spec=test/specs/payment-with-sso.e2e.ts
+```
+
+### Test Environment Variables
+
+Add these to your `.env` file for payment testing:
+
+```bash
+# Google SSO credentials
+TEST_GOOGLE_EMAIL=your_test_email@gmail.com
+TEST_GOOGLE_PASSWORD=your_test_password
+
+# Payment gateway test credentials (if needed)
+TEST_CARD_NUMBER=4111111111111111
+```
+
+**Note:** Never commit real credentials to version control. Use test accounts provided by your payment gateway.
+
 ## Troubleshooting Flaky Tests
 
 ### Common Issues and Solutions
