@@ -191,10 +191,11 @@ class GoogleSSO extends Page {
       console.log('Available contexts:', contexts);
       
       // Look for Google-related webview context
-      const googleContext = contexts.find(ctx => 
-        ctx.includes('WEBVIEW') && 
-        (ctx.includes('google') || ctx.includes('accounts'))
-      );
+      const googleContext = contexts.find(ctx => {
+        const ctxStr = typeof ctx === 'string' ? ctx : String(ctx);
+        return ctxStr.includes('WEBVIEW') && 
+          (ctxStr.includes('google') || ctxStr.includes('accounts'));
+      });
       
       if (googleContext) {
         await browser.switchContext(googleContext);

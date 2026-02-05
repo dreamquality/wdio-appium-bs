@@ -295,10 +295,11 @@ class GooglePay extends Page {
       console.log('Available contexts:', contexts);
       
       // Look for Google Pay webview context
-      const gpayContext = contexts.find(ctx => 
-        ctx.includes('WEBVIEW') && 
-        (ctx.includes('google') || ctx.includes('pay'))
-      );
+      const gpayContext = contexts.find(ctx => {
+        const ctxStr = typeof ctx === 'string' ? ctx : String(ctx);
+        return ctxStr.includes('WEBVIEW') && 
+          (ctxStr.includes('google') || ctxStr.includes('pay'));
+      });
       
       if (gpayContext) {
         await browser.switchContext(gpayContext);

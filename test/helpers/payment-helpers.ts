@@ -279,7 +279,7 @@ export class PaymentHelpers {
     context?: any
   ): Promise<void> {
     try {
-      const screenshot = await browser.takeScreenshot();
+      await browser.takeScreenshot();
       console.log(`Screenshot taken: ${name}`);
       
       if (context) {

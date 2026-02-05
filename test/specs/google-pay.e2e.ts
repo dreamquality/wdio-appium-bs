@@ -242,7 +242,7 @@ describe('Google Pay Payment Tests', () => {
         
         try {
             // Set payment amount (implement based on your app)
-            const expectedAmount = '10.00';
+            // const expectedAmount = '10.00';
             // await payment.enterPaymentAmount(expectedAmount);
             
             // Open Google Pay

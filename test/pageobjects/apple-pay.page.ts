@@ -16,7 +16,6 @@ const applePayPayBtn = "~Pay with Passcode";
 const applePayPayWithFaceIdBtn = "~Pay with Face ID";
 const applePayPayWithTouchIdBtn = "~Pay with Touch ID";
 const applePayCancelBtn = "~Cancel";
-const applePayDoneBtn = "~Done";
 
 // Android - Apple Pay is not available on Android
 // These selectors are placeholders and will not be used
