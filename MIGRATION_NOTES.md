@@ -171,8 +171,8 @@ This repository has been migrated from Allure Report 2 to Allure Report 3.
 **After (Allure 3):**
 ```json
 {
-  "allure": "npx allure open ./reporters/allure-results",
-  "allure:generate": "npx allure generate ./reporters/allure-results -o allure-report"
+  "allure": "npx allure generate ./reporters/allure-results --open",
+  "allure:generate": "npx allure generate ./reporters/allure-results -o allure-report --clean"
 }
 ```
 
@@ -180,8 +180,8 @@ This repository has been migrated from Allure Report 2 to Allure Report 3.
 
 | Allure 2 Command | Allure 3 Command | Notes |
 |-----------------|------------------|-------|
-| `allure serve <results>` | `allure open <results>` | Opens report from results directory |
-| `allure generate <results> --clean` | `allure generate <results> -o <output>` | Output directory specified with `-o` |
+| `allure serve <results>` | `allure serve <results>` or `allure generate <results> --open` | `serve` remains supported; `generate --open` is the new explicit flow |
+| `allure generate <results> --clean` | `allure generate <results> -o <output> --clean` | Output directory is specified with `-o` and cleanup remains available with `--clean` |
 | N/A | `allure generate --open` | Generate and open in browser |
 | N/A | `allure watch <results>` | Real-time report watching |
 
