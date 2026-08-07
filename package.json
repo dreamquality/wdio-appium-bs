@@ -27,7 +27,7 @@
     "test:android": "wdio run ./config/wdio.conf.android.ts",
     "test:ios": "wdio run ./config/wdio.conf.ios.ts",
     "test:ios:bs": "wdio run ./config/wdio.conf.ios.bs.ts",
-    "allure": "npx allure open ./reporters/allure-results",
+    "allure": "npx allure generate ./reporters/allure-results --open",
     "allure:generate": "npx allure generate ./reporters/allure-results -o allure-report",
     "debug": "node scripts/debug.js",
     "debug:env": "node scripts/debug.js env",
