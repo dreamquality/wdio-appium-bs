@@ -141,3 +141,86 @@ npm install
 - [Appium 3 Migration Guide](https://appium.io/docs/en/3.0/guides/migrating-2-to-3/)
 - [WebdriverIO v9 Release Notes](https://webdriver.io/blog/)
 - [Appium Security Guide](https://appium.io/docs/en/latest/guides/security/)
+
+---
+
+# Allure 2 to Allure 3 Migration Notes
+
+## Summary
+
+This repository has been migrated from Allure Report 2 to Allure Report 3.
+
+## Changes Made
+
+### 1. Dependency Updates
+
+#### package.json
+- **Replaced**: `allure-commandline@^2.30.0` with `allure@^3.0.0`
+- The `@wdio/allure-reporter` package remains unchanged as it already produces Allure 3 compatible results
+
+### 2. NPM Scripts Updates
+
+**Before (Allure 2):**
+```json
+{
+  "allure": "npx allure serve ./reporters/allure-results",
+  "allure:generate": "npx allure generate ./reporters/allure-results --clean"
+}
+```
+
+**After (Allure 3):**
+```json
+{
+  "allure": "npx allure generate ./reporters/allure-results --open",
+  "allure:generate": "npx allure generate ./reporters/allure-results -o allure-report --clean"
+}
+```
+
+### 3. Key CLI Changes in Allure 3
+
+| Allure 2 Command | Allure 3 Command | Notes |
+|-----------------|------------------|-------|
+| `allure serve <results>` | `allure serve <results>` or `allure generate <results> --open` | `serve` remains supported; `generate --open` is the new explicit flow |
+| `allure generate <results> --clean` | `allure generate <results> -o <output> --clean` | Output directory is specified with `-o` and cleanup remains available with `--clean` |
+| N/A | `allure generate --open` | Generate and open in browser |
+| N/A | `allure watch <results>` | Real-time report watching |
+
+### 4. New Features in Allure 3
+
+- **Dynamic configuration**: Supports JavaScript/TypeScript config files
+- **Plugin system**: Enhanced report UI with plugins like "Awesome"
+- **Test reruns**: Built-in support for rerunning failed tests
+- **Real-time watching**: `allure watch` for live updates
+- **Multiple report formats**: Classic, Awesome, Dashboard, CSV, Slack
+- **Quality gates**: Built-in `allure quality-gate` command
+
+### 5. No Code Changes Required
+
+The test code and `@wdio/allure-reporter` configuration remain unchanged:
+- `allureReporter.addFeature()`, `addStory()`, `startStep()`, `endStep()` work as before
+- `allureReporter.addAttachment()` continues to work
+- Reporter configuration in `wdio.conf.ts` is compatible
+
+## Verification
+
+To verify Allure 3 is working:
+```bash
+# Check version
+npx allure --version  # Should show 3.x.x
+
+# Generate report
+npm run allure:generate
+
+# Open report in browser
+npm run allure
+```
+
+## CI/CD Updates
+
+The CI workflow (`ci.yml`) continues to work with Allure 3 as the `npm run allure:generate` command produces compatible output.
+
+## References
+
+- [Allure 3 Migration Guide](https://allurereport.org/docs/v3/migrate/)
+- [Allure 3 Documentation](https://allurereport.org/docs/v3/)
+- [WebdriverIO Allure Reporter](https://webdriver.io/docs/allure-reporter/)
